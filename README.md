@@ -5,7 +5,7 @@
 ![Docker](https://img.shields.io/badge/Docker-supported-2496ED?logo=docker)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-A real-time multi-user web application built with ASP.NET Core and SignalR. Includes a shared chat room, a turn-based Ping Pong game, and a collaborative paint canvas.
+A real-time multi-user web application built with ASP.NET Core and SignalR. Includes a shared chat room, a real-time Ping Pong game, and a collaborative paint canvas.
 
 ---
 
@@ -42,12 +42,12 @@ Single-process ASP.NET Core application. No database. State is maintained in sin
 ### Running locally
 
 ```bash
-git clone https://github.com/<your-username>/dotnet-signalr-chat-game-concept.git
+git clone https://github.com/luangrezende/dotnet-signalr-chat-game-concept.git
 cd dotnet-signalr-chat-game-concept/GameChat.Concept
 dotnet run
 ```
 
-The app starts on `http://localhost:5000` by default (see `Properties/launchSettings.json`).
+The app starts on `http://localhost:5105` by default (see `Properties/launchSettings.json`).
 
 ### Running with Docker
 
@@ -66,13 +66,17 @@ All configurable values live in `appsettings.json`. No secrets or external servi
 
 | Section | Key | Description |
 |---|---|---|
-| `Chat` | `HistorySize` | Number of messages replayed to a new connection |
-| `PingPong` | `CanvasWidth` / `CanvasHeight` | Game canvas dimensions |
-| `PingPong` | `BallInitialSpeed` / `BallMaxSpeed` | Ball speed range |
-| `PingPong` | `BallAcceleration` | Speed multiplier applied after each paddle hit |
-| `PingPong` | `WinScore` | Points required to win a match |
-| `PingPong` | `CountdownSeconds` | Pre-game countdown duration |
-| `PingPong` | `QueuePromotionDelayMs` | Delay before the next queued player is promoted |
+| `Chat` | `HistorySize` | Number of messages replayed to a new connection (50) |
+| `PingPong` | `CanvasWidth` / `CanvasHeight` | Game canvas dimensions (800 / 500) |
+| `PingPong` | `PaddleWidth` / `PaddleHeight` | Paddle dimensions (10 / 90) |
+| `PingPong` | `PaddleOffset` | Distance of each paddle from its canvas edge (10) |
+| `PingPong` | `PaddleSpeed` | Paddle movement per update while an arrow key is held (3) |
+| `PingPong` | `BallRadius` | Ball radius (8) |
+| `PingPong` | `BallInitialSpeed` / `BallMaxSpeed` | Ball speed range (1.8 / 4.0) |
+| `PingPong` | `BallAcceleration` | Speed multiplier applied after each paddle hit (1.8) |
+| `PingPong` | `WinScore` | Points required to win a match (5) |
+| `PingPong` | `CountdownSeconds` | Pre-game countdown duration (3) |
+| `PingPong` | `QueuePromotionDelayMs` | Delay before the next queued player is promoted (2000) |
 
 Game configuration is also exposed at `GET /api/config` so the client can stay in sync without duplicating values.
 
@@ -99,3 +103,9 @@ GameChat.Concept/
 │   └── modules/            # Feature modules: chat, pingpong, paint
 └── Program.cs
 ```
+
+---
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
